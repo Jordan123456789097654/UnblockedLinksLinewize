@@ -26,15 +26,6 @@
         </div>
         <p id="site-subtitle" class="subtitle"></p>
       </div>
-      <div class="header-actions">
-        <button id="open-report-btn" class="btn btn-secondary" type="button">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-            <line x1="4" y1="22" x2="4" y2="15" />
-          </svg>
-          <span>Report or suggest</span>
-        </button>
-      </div>
     </header>
 
     <!-- Linewize Network Guide -->
@@ -124,62 +115,6 @@
       <p id="site-footer"></p>
     </footer>
   </div>
-
-  <!-- Report / Suggest Modal -->
-  <div id="report-modal" class="modal-backdrop" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
-      <div class="modal-header">
-        <div>
-          <h2 id="report-modal-title" class="modal-title">Report or suggest a site</h2>
-          <p class="modal-subtitle">Fields marked with * are required.</p>
-        </div>
-        <button id="close-report-btn" class="btn-icon" type="button" aria-label="Close dialog">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-
-      <form id="report-form" class="report-form" novalidate>
-        <div class="form-group">
-          <label for="report-type" class="field-label">Type *</label>
-          <select id="report-type" class="input" required>
-            <option value="Broken / Blocked on Linewize">Broken or blocked on Linewize</option>
-            <option value="Suggest New Site">Suggest new Linewize site</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="report-site-name" class="field-label">Site name *</label>
-          <input id="report-site-name" class="input" type="text" placeholder="Opium — AWS S3" required />
-          <p id="report-site-name-error" class="field-error" hidden></p>
-        </div>
-
-        <div class="form-group">
-          <label for="report-site-url" class="field-label">Site URL *</label>
-          <input id="report-site-url" class="input" type="url" placeholder="https://example.com" required />
-          <p id="report-site-url-error" class="field-error" hidden></p>
-        </div>
-
-        <div class="form-group">
-          <label for="report-details" class="field-label">Details</label>
-          <textarea id="report-details" class="input textarea" rows="3" placeholder="Blocked by Linewize category, slow loading, or confirmed working on school Wi-Fi"></textarea>
-          <p class="field-hint">Sent directly to the maintainer's Discord channel.</p>
-        </div>
-
-        <div id="report-status" class="banner" hidden role="status"></div>
-
-        <div class="modal-actions">
-          <button id="cancel-report-btn" class="btn btn-secondary" type="button">Cancel</button>
-          <button id="submit-report-btn" class="btn btn-primary" type="submit">Send report</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="shared.js"></script>
   <script src="app.js"></script>

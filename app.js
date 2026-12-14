@@ -1,8 +1,6 @@
 const {
   initShell,
   openUrlInAboutBlank,
-  sendDiscordReport,
-  sendQuickStatusPing,
   showToast,
   escapeHtml
 } = window.SiteApp;
@@ -18,9 +16,7 @@ const state = {
   viewMode: localStorage.getItem(VIEW_STORAGE_KEY) || "grid",
   pinnedUrls: loadPinnedUrls(),
   linkChecks: new Map(),
-  quickVotes: new Map(),
-  isCheckingAll: false,
-  lastFocusedTrigger: null
+  isCheckingAll: false
 };
 
 const elements = {
@@ -32,7 +28,6 @@ const elements = {
   guideTitle: document.getElementById("guide-title"),
   guideSummaryText: document.getElementById("guide-summary-text"),
   guideTipsGrid: document.getElementById("guide-tips-grid"),
-  openReportBtn: document.getElementById("open-report-btn"),
   searchInput: document.getElementById("search-input"),
   checkLinksBtn: document.getElementById("check-links-btn"),
   checkLinksLabel: document.getElementById("check-links-label"),
@@ -46,19 +41,7 @@ const elements = {
   categoryTabs: document.getElementById("category-tabs"),
   tagFilters: document.getElementById("tag-filters"),
   statusRegion: document.getElementById("status-region"),
-  categoriesContainer: document.getElementById("categories-container"),
-  reportModal: document.getElementById("report-modal"),
-  closeReportBtn: document.getElementById("close-report-btn"),
-  cancelReportBtn: document.getElementById("cancel-report-btn"),
-  reportForm: document.getElementById("report-form"),
-  reportType: document.getElementById("report-type"),
-  reportSiteName: document.getElementById("report-site-name"),
-  reportSiteNameError: document.getElementById("report-site-name-error"),
-  reportSiteUrl: document.getElementById("report-site-url"),
-  reportSiteUrlError: document.getElementById("report-site-url-error"),
-  reportDetails: document.getElementById("report-details"),
-  reportStatus: document.getElementById("report-status"),
-  submitReportBtn: document.getElementById("submit-report-btn")
+  categoriesContainer: document.getElementById("categories-container")
 };
 
 function loadPinnedUrls() {
@@ -168,24 +151,6 @@ function bindEvents() {
   elements.viewListBtn.addEventListener("click", () => setViewMode("list"));
 
   document.addEventListener("keydown", handleGlobalKeydown);
-
-  elements.openReportBtn.addEventListener("click", () => {
-    openReportModal(null, elements.openReportBtn);
-  });
-  elements.closeReportBtn.addEventListener("click", closeReportModal);
-  elements.cancelReportBtn.addEventListener("click", closeReportModal);
-
-  elements.reportModal.addEventListener("click", (event) => {
-    if (event.target === elements.reportModal) {
-      closeReportModal();
-    }
-  });
-
-  elements.reportSiteName.addEventListener("blur", () =>
-    validateField(elements.reportSiteName, elements.reportSiteNameError, "Enter the site name.")
-  );
-  elements.reportSiteUrl.addEventListener("blur", validateUrlField);
-  elements.reportForm.addEventListener("submit", handleReportSubmit);
 }
 
 function setViewMode(mode) {
@@ -208,20 +173,6 @@ function syncViewButtons() {
 }
 
 function handleGlobalKeydown(event) {
-  const modalOpen = !elements.reportModal.hidden;
-
-  if (modalOpen) {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeReportModal();
-      return;
-    }
-    if (event.key === "Tab") {
-      trapModalFocus(event);
-    }
-    return;
-  }
-
   const isTyping =
     document.activeElement &&
     ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
@@ -586,7 +537,6 @@ function createLinkCard(link) {
   card.className = "link-card";
   const isOwnerPinned = Boolean(link.pinned);
   const isPinned = isLinkPinned(link);
-  const vote = state.quickVotes.get(link.url);
 
   const badgesHtml = (link.tags || [])
     .map((tag) => {
@@ -627,15 +577,6 @@ function createLinkCard(link) {
         <button class="card-action-btn cloak-card-btn" type="button" title="Open in about:blank tab">
           Cloak
         </button>
-        <button class="card-action-btn quick-yes-btn${vote === "working" ? " voted-yes" : ""}" type="button"${vote ? " disabled" : ""} title="Send 1-click Working ping to Discord">
-          Works
-        </button>
-        <button class="card-action-btn quick-no-btn${vote === "blocked" ? " voted-no" : ""}" type="button"${vote ? " disabled" : ""} title="Send 1-click Blocked ping to Discord">
-          Blocked
-        </button>
-        <button class="card-action-btn report-card-btn" type="button" title="Report broken or blocked link">
-          Report
-        </button>
       </div>
     </div>
   `;
@@ -668,7 +609,6 @@ function createLinksTable(links) {
   for (const link of links) {
     const isOwnerPinned = Boolean(link.pinned);
     const isPinned = isLinkPinned(link);
-    const vote = state.quickVotes.get(link.url);
     const tr = document.createElement("tr");
     const lwBadge = link.linewize
       ? `<span class="badge ${getLinewizeTone(link.linewize)}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(link.linewize)}</span>`
@@ -701,9 +641,6 @@ function createLinksTable(links) {
           <button class="card-action-btn test-card-btn" type="button">Test</button>
           <button class="card-action-btn copy-card-btn" type="button">Copy</button>
           <button class="card-action-btn cloak-card-btn" type="button">Cloak</button>
-          <button class="card-action-btn quick-yes-btn${vote === "working" ? " voted-yes" : ""}" type="button"${vote ? " disabled" : ""}>Works</button>
-          <button class="card-action-btn quick-no-btn${vote === "blocked" ? " voted-no" : ""}" type="button"${vote ? " disabled" : ""}>Blocked</button>
-          <button class="card-action-btn report-card-btn" type="button">Report</button>
         </div>
       </td>
     `;
@@ -734,46 +671,6 @@ function bindCardActions(container, link) {
   container.querySelector(".cloak-card-btn").addEventListener("click", () => {
     openUrlInAboutBlank(link.url);
   });
-
-  container.querySelector(".quick-yes-btn").addEventListener("click", () => {
-    handleQuickVote(link, "working");
-  });
-
-  container.querySelector(".quick-no-btn").addEventListener("click", () => {
-    handleQuickVote(link, "blocked");
-  });
-
-  const reportBtn = container.querySelector(".report-card-btn");
-  reportBtn.addEventListener("click", () => {
-    openReportModal(
-      { type: "Broken / Blocked on Linewize", name: link.name, url: link.url },
-      reportBtn
-    );
-  });
-}
-
-async function handleQuickVote(link, status) {
-  if (state.quickVotes.has(link.url)) return;
-  state.quickVotes.set(link.url, status);
-  renderCategories();
-
-  try {
-    await sendQuickStatusPing({
-      status,
-      siteName: link.name,
-      siteUrl: link.url
-    });
-    showToast(
-      status === "working"
-        ? `Confirmed ${link.name} working on Discord.`
-        : `Reported ${link.name} blocked on Discord.`,
-      "success"
-    );
-  } catch (err) {
-    state.quickVotes.delete(link.url);
-    renderCategories();
-    showToast(err.message, "danger", true);
-  }
 }
 
 function getLinewizeTone(status) {
@@ -800,113 +697,6 @@ async function copyLinkUrl(url, name) {
   } catch {
     showToast("Could not copy link to clipboard.", "danger", true);
   }
-}
-
-function openReportModal(prefill = null, triggerEl = null) {
-  state.lastFocusedTrigger = triggerEl || document.activeElement;
-  elements.reportForm.reset();
-  clearFieldError(elements.reportSiteName, elements.reportSiteNameError);
-  clearFieldError(elements.reportSiteUrl, elements.reportSiteUrlError);
-  elements.reportStatus.hidden = true;
-
-  if (prefill) {
-    elements.reportType.value = prefill.type || "Broken / Blocked on Linewize";
-    elements.reportSiteName.value = prefill.name || "";
-    elements.reportSiteUrl.value = prefill.url || "";
-  }
-
-  elements.reportModal.hidden = false;
-  elements.reportSiteName.focus();
-}
-
-function closeReportModal() {
-  elements.reportModal.hidden = true;
-  if (state.lastFocusedTrigger && typeof state.lastFocusedTrigger.focus === "function") {
-    state.lastFocusedTrigger.focus();
-  }
-}
-
-function trapModalFocus(event) {
-  const focusable = elements.reportModal.querySelectorAll(
-    'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
-  );
-  if (focusable.length === 0) return;
-
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
-}
-
-function validateField(input, errorEl, message) {
-  if (!input.value.trim()) {
-    input.classList.add("input-invalid");
-    input.setAttribute("aria-describedby", errorEl.id);
-    errorEl.textContent = message;
-    errorEl.hidden = false;
-    return false;
-  }
-  clearFieldError(input, errorEl);
-  return true;
-}
-
-function validateUrlField() {
-  const value = elements.reportSiteUrl.value.trim();
-  try {
-    const parsed = new URL(value);
-    if (!["http:", "https:"].includes(parsed.protocol)) {
-      throw new Error("Invalid protocol");
-    }
-    clearFieldError(elements.reportSiteUrl, elements.reportSiteUrlError);
-    return true;
-  } catch {
-    elements.reportSiteUrl.classList.add("input-invalid");
-    elements.reportSiteUrl.setAttribute("aria-describedby", elements.reportSiteUrlError.id);
-    elements.reportSiteUrlError.textContent = "Enter a valid URL starting with https:// or http://.";
-    elements.reportSiteUrlError.hidden = false;
-    return false;
-  }
-}
-
-function clearFieldError(input, errorEl) {
-  input.classList.remove("input-invalid");
-  input.removeAttribute("aria-describedby");
-  errorEl.hidden = true;
-  errorEl.textContent = "";
-}
-
-async function handleReportSubmit(event) {
-  event.preventDefault();
-
-  const nameValid = validateField(elements.reportSiteName, elements.reportSiteNameError, "Enter the site name.");
-  const urlValid = validateUrlField();
-  if (!nameValid || !urlValid) return;
-
-  elements.submitReportBtn.disabled = true;
-  elements.submitReportBtn.textContent = "Sending...";
-
-  try {
-    await sendDiscordReport({ reportType, siteName, siteUrl, details });
-    closeReportModal();
-    showToast("Report sent. Thanks for helping keep the Linewize list updated.", "success");
-  } catch (err) {
-    showReportStatus(`Could not send report (${err.message}).`, true);
-  } finally {
-    elements.submitReportBtn.disabled = false;
-    elements.submitReportBtn.textContent = "Send report";
-  }
-}
-
-function showReportStatus(message, isError) {
-  elements.reportStatus.textContent = message;
-  elements.reportStatus.className = `banner ${isError ? "banner-danger" : "banner-success"}`;
-  elements.reportStatus.hidden = false;
 }
 
 function matchesTag(link, activeTag) {

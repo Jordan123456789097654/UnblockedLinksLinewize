@@ -5,7 +5,6 @@ window.SiteApp = (() => {
     { id: "directory", label: "Directory", href: "index.html" },
     { id: "linewize", label: "Linewize Guide", href: "linewize.html" },
     { id: "tools", label: "Tools", href: "tools.html" },
-    { id: "submit", label: "Submit & Report", href: "submit.html" },
     { id: "changelog", label: "Changelog", href: "changelog.html" },
     { id: "about", label: "About", href: "about.html" },
     { id: "terms", label: "Terms", href: "terms.html" }
@@ -220,75 +219,6 @@ window.SiteApp = (() => {
     doc.close();
   }
 
-  async function sendDiscordReport({ reportType, siteName, siteUrl, details }) {
-    const webhookUrl = cachedConfig?.site?.discordWebhookUrl?.trim();
-    if (!webhookUrl) {
-      throw new Error("No Discord webhook URL is configured. Add discordWebhookUrl in config.json.");
-    }
-
-    const isBroken = reportType.startsWith("Broken");
-    const payload = {
-      username: "Linewize Directory Bot",
-      embeds: [
-        {
-          title: isBroken ? "Linewize Link Report" : "New Linewize Site Suggestion",
-          color: isBroken ? 14752840 : 1920728,
-          fields: [
-            { name: "Site Name", value: siteName, inline: true },
-            { name: "Type", value: reportType, inline: true },
-            { name: "URL", value: siteUrl },
-            { name: "Details", value: details || "No extra details provided." }
-          ],
-          timestamp: new Date().toISOString()
-        }
-      ]
-    };
-
-    const response = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) {
-      throw new Error(`Discord returned HTTP ${response.status}`);
-    }
-  }
-
-  async function sendQuickStatusPing({ status, siteName, siteUrl }) {
-    const webhookUrl = cachedConfig?.site?.discordWebhookUrl?.trim();
-    if (!webhookUrl) {
-      throw new Error("No Discord webhook URL is configured in config.json.");
-    }
-
-    const isWorking = status === "working";
-    const payload = {
-      username: "Linewize Quick Feedback",
-      embeds: [
-        {
-          title: isWorking ? "Confirmed Working on Linewize" : "Reported Blocked on Linewize",
-          color: isWorking ? 1020045 : 14752840,
-          fields: [
-            { name: "Site Name", value: siteName, inline: true },
-            { name: "Status", value: isWorking ? "Working" : "Blocked", inline: true },
-            { name: "URL", value: siteUrl }
-          ],
-          timestamp: new Date().toISOString()
-        }
-      ]
-    };
-
-    const response = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) {
-      throw new Error(`Discord returned HTTP ${response.status}`);
-    }
-  }
-
   function showToast(message, tone = "success", persist = false) {
     let container = document.getElementById("toast-container");
     if (!container) {
@@ -346,8 +276,6 @@ window.SiteApp = (() => {
     loadConfig,
     openUrlInAboutBlank,
     triggerPanic,
-    sendDiscordReport,
-    sendQuickStatusPing,
     showToast,
     escapeHtml
   };
