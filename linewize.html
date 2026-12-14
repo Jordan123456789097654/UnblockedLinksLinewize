@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Docs</title>
+  <link id="favicon" rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="top-nav-mount"></div>
+
+  <div class="page-shell content-narrow">
+    <main id="main-content">
+      <div class="page-intro">
+        <h1>Linewize Guide</h1>
+        <p>How Linewize filters traffic, why cloud and CDN mirrors work, and how to use the built-in tools on your school network.</p>
+      </div>
+
+      <div class="stack-lg">
+        <section class="surface-card">
+          <h2>How Linewize blocks sites</h2>
+          <p>
+            Linewize inspects DNS requests, TLS hostnames (SNI), and URL paths against school-specific blocklists and category rules. Because each school district configures its own policy, a link that works in one district may be blocked in another.
+          </p>
+        </section>
+
+        <section class="surface-card">
+          <h2>Why AWS S3, GCS, and CDN mirrors work</h2>
+          <ul class="info-list">
+            <li><strong>Shared cloud hosts:</strong> Buckets on <code>s3.amazonaws.com</code> and <code>storage.googleapis.com</code> share domains used by legitimate classroom apps, so districts often avoid blocking the root domain.</li>
+            <li><strong>Path vs. subdomain:</strong> Some filters block <code>bucket.s3.amazonaws.com</code> while allowing <code>s3.amazonaws.com/bucket</code> (or vice versa). Both formats are included in the directory.</li>
+            <li><strong>CDN hosts:</strong> Mirrors served through <code>cdn.jsdelivr.net</code>, <code>cdn.statically.io</code>, and <code>esm.sh</code> ride on developer CDNs that are commonly allowlisted.</li>
+          </ul>
+        </section>
+
+        <section class="surface-card">
+          <h2>Using the availability checker</h2>
+          <p>
+            Click <strong>Check availability</strong> on the <a class="inline-link" href="index.html">Directory</a> page (or <strong>Test</strong> on any individual card) to probe mirrors directly from your browser with a 4.5-second timeout.
+          </p>
+          <p>
+            Once you find mirrors that respond on your Wi-Fi, click <strong>Pin</strong> to save them to your browser's <strong>Pinned</strong> section at the top of the page. Note: if your network intercepts traffic with a Linewize block page over HTTP, a blocked link may still report as reachable.
+          </p>
+        </section>
+
+        <section class="surface-card">
+          <h2>Using about:blank cloaking &amp; the Panic key</h2>
+          <ul class="info-list">
+            <li><strong>about:blank cloaking:</strong> Clicking <strong>Open in about:blank</strong> (in the top bar) or <strong>Cloak</strong> (on any card) opens the site inside a full-screen iframe on an <code>about:blank</code> tab disguised as Google Docs.</li>
+            <li><strong>Panic key:</strong> Pressing <code id="guide-panic-key">Escape</code> (or clicking <strong>Panic</strong> in the top bar) immediately replaces the current tab with <code id="guide-panic-url">https://docs.google.com</code>.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p id="site-footer"></p>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (async () => {
+      try {
+        const config = await window.SiteApp.initShell("linewize");
+        const site = config?.site || {};
+        if (site.panicKey) {
+          document.getElementById("guide-panic-key").textContent = site.panicKey;
+        }
+        if (site.panicUrl) {
+          document.getElementById("guide-panic-url").textContent = site.panicUrl;
+        }
+      } catch (err) {
+        window.SiteApp.showToast(`Could not load config.json (${err.message}).`, "danger", true);
+      }
+    })();
+  </script>
+</body>
+</html>

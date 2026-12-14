@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Docs</title>
+  <link id="favicon" rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="top-nav-mount"></div>
+
+  <div class="page-shell">
+    <main id="main-content">
+      <div class="page-intro">
+        <h1>Tools &amp; Network Diagnostics</h1>
+        <p>Browser-only utilities and Chromebook/Linewize diagnostics that run locally even when external sites are blocked.</p>
+      </div>
+
+      <div class="tools-grid">
+        <!-- 1. Custom about:blank Launcher -->
+        <section class="surface-card">
+          <h2>Custom about:blank Launcher</h2>
+          <p>Paste any URL to open it inside a full-screen <code>about:blank</code> tab disguised as Google Docs.</p>
+          <form id="custom-cloak-form" class="report-form" style="margin-top: 14px;">
+            <div class="form-group">
+              <label for="custom-cloak-url" class="field-label">Target URL</label>
+              <input id="custom-cloak-url" class="input" type="url" placeholder="https://example.com" required />
+            </div>
+            <div>
+              <button class="btn btn-primary" type="submit">Open cloaked tab</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 2. about:blank Bookmarklet -->
+        <section class="surface-card">
+          <h2>about:blank Bookmarklet</h2>
+          <p>Drag this button to your bookmarks bar, then click it on <em>any</em> open website to cloak that tab into <code>about:blank</code>.</p>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <a id="bookmarklet-anchor" class="bookmarklet-link" href="#">Cloak Tab (Google Docs)</a>
+            <button id="copy-bookmarklet-btn" class="btn btn-secondary" type="button">Copy code</button>
+          </div>
+          <p class="field-hint" style="margin-top: 10px;">Tip: If your bookmarks bar is hidden on ChromeOS, press <code>Ctrl + Shift + B</code>.</p>
+        </section>
+
+        <!-- 3. Network & Browser Diagnostics -->
+        <section class="surface-card">
+          <h2>Network &amp; Browser Diagnostics</h2>
+          <p>Check your current Chromebook/browser environment to troubleshoot why a mirror or cloaker isn't loading.</p>
+          <div id="diag-list" class="diag-list" style="margin-top: 12px;"></div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <button id="test-popup-btn" class="btn btn-secondary" type="button">Test popup permission</button>
+            <button id="refresh-diag-btn" class="btn btn-ghost" type="button">Refresh diagnostics</button>
+          </div>
+        </section>
+
+        <!-- 4. data:text/html Wrapper Generator -->
+        <section class="surface-card">
+          <h2>data:text/html Wrapper Generator</h2>
+          <p>Generate a self-contained <code>data:text/html</code> URL that embeds any site in a full-screen iframe.</p>
+          <div class="report-form" style="margin-top: 14px;">
+            <div class="form-group">
+              <label for="data-wrapper-url" class="field-label">Target URL</label>
+              <input id="data-wrapper-url" class="input" type="url" placeholder="https://example.com" />
+            </div>
+            <div class="form-group">
+              <label for="data-wrapper-output" class="field-label">Generated data URL</label>
+              <textarea id="data-wrapper-output" class="input textarea" rows="3" readonly placeholder="Click Generate to create a data:text/html URL..."></textarea>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button id="gen-data-btn" class="btn btn-secondary" type="button">Generate</button>
+              <button id="copy-data-btn" class="btn btn-ghost" type="button">Copy output</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. URL Encoder / Decoder -->
+        <section class="surface-card" style="grid-column: 1 / -1;">
+          <h2>URL Encoder / Decoder</h2>
+          <p>Encode or decode query parameters and proxy URLs locally.</p>
+          <div class="report-form" style="margin-top: 14px;">
+            <div class="form-group">
+              <label for="url-codec-input" class="field-label">Input text or URL</label>
+              <textarea id="url-codec-input" class="input textarea" rows="2" placeholder="https://example.com/?q=hello world"></textarea>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button id="url-encode-btn" class="btn btn-secondary" type="button">Encode</button>
+              <button id="url-decode-btn" class="btn btn-secondary" type="button">Decode</button>
+              <button id="url-codec-copy" class="btn btn-ghost" type="button">Copy result</button>
+            </div>
+            <div class="form-group">
+              <label for="url-codec-output" class="field-label">Output</label>
+              <textarea id="url-codec-output" class="input textarea" rows="2" readonly></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p id="site-footer"></p>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (async () => {
+      let config = null;
+      try {
+        config = await window.SiteApp.initShell("tools");
+      } catch (err) {
+        window.SiteApp.showToast(`Could not load config.json (${err.message}).`, "danger", true);
+      }
+
+      const escapeHtml = window.SiteApp.escapeHtml;
+
+      // 1. Custom about:blank launcher
+      document.getElementById("custom-cloak-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const url = document.getElementById("custom-cloak-url").value.trim();
+        if (!url) return;
+        window.SiteApp.openUrlInAboutBlank(url);
+      });
+
+      // 2. Bookmarklet generator
+      const cloakTitle = config?.site?.cloakTitle || "Google Docs";
+      const iconUrl = new URL(config?.site?.cloakIcon || "favicon.png", window.location.href).href;
+      const bookmarkletCode = `javascript:(()=>{const u=location.href,w=window.open('about:blank','_blank');if(!w){alert('Popup blocked!');return;}w.document.open();w.document.write('<!DOCTYPE html><html><head><title>${cloakTitle.replace(/'/g, "\\'")}</title><link rel="icon" href="${iconUrl.replace(/'/g, "\\'")}"><style>html,body,iframe{margin:0;padding:0;width:100%;height:100%;border:0;overflow:hidden}</style></head><body><iframe src="'+u+'" allowfullscreen></iframe></body></html>');w.document.close();})();`;
+
+      const bmAnchor = document.getElementById("bookmarklet-anchor");
+      bmAnchor.href = bookmarkletCode;
+      document.getElementById("copy-bookmarklet-btn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(bookmarkletCode);
+          window.SiteApp.showToast("Bookmarklet code copied.", "success");
+        } catch {
+          window.SiteApp.showToast("Could not copy bookmarklet.", "danger", true);
+        }
+      });
+
+      // 3. Diagnostics
+      let popupStatus = "Not tested";
+      function renderDiagnostics() {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const isChromeOS = /\bCrOS\b/i.test(navigator.userAgent);
+        let storageOk = "No";
+        try {
+          localStorage.setItem("_diag_test", "1");
+          localStorage.removeItem("_diag_test");
+          storageOk = "Available";
+        } catch {
+          storageOk = "Blocked";
+        }
+
+        const rows = [
+          ["Internet status", navigator.onLine ? "Online" : "Offline"],
+          ["Platform", isChromeOS ? "ChromeOS (Chromebook)" : navigator.platform || "Unknown"],
+          ["Connection", conn ? `${conn.effectiveType || "unknown"} (${conn.rtt ?? "?"}ms RTT)` : "Unavailable in this browser"],
+          ["localStorage", storageOk],
+          ["Popups (about:blank)", popupStatus],
+          ["Screen width", `${window.innerWidth}px`]
+        ];
+
+        document.getElementById("diag-list").innerHTML = rows
+          .map(
+            ([label, val]) => `
+            <div class="diag-row">
+              <span class="diag-label">${escapeHtml(label)}</span>
+              <span class="diag-value">${escapeHtml(val)}</span>
+            </div>`
+          )
+          .join("");
+      }
+
+      renderDiagnostics();
+      document.getElementById("refresh-diag-btn").addEventListener("click", renderDiagnostics);
+      document.getElementById("test-popup-btn").addEventListener("click", () => {
+        const w = window.open("about:blank", "_blank");
+        if (w) {
+          w.close();
+          popupStatus = "Allowed";
+          window.SiteApp.showToast("Popups are allowed.", "success");
+        } else {
+          popupStatus = "Blocked";
+          window.SiteApp.showToast("Popups are blocked by your browser.", "danger", true);
+        }
+        renderDiagnostics();
+      });
+
+      // 4. data:text/html wrapper generator
+      document.getElementById("gen-data-btn").addEventListener("click", () => {
+        const target = document.getElementById("data-wrapper-url").value.trim();
+        if (!target) return;
+        const html = `<!DOCTYPE html><html><head><title>${escapeHtml(cloakTitle)}</title><style>html,body,iframe{margin:0;padding:0;width:100%;height:100%;border:0;overflow:hidden}</style></head><body><iframe src="${escapeHtml(target)}" allowfullscreen></iframe></body></html>`;
+        document.getElementById("data-wrapper-output").value = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
+      });
+
+      document.getElementById("copy-data-btn").addEventListener("click", async () => {
+        const out = document.getElementById("data-wrapper-output").value;
+        if (!out) return;
+        try {
+          await navigator.clipboard.writeText(out);
+          window.SiteApp.showToast("Copied data URL.", "success");
+        } catch {
+          window.SiteApp.showToast("Could not copy output.", "danger", true);
+        }
+      });
+
+      // 5. URL Encoder / Decoder
+      const codecIn = document.getElementById("url-codec-input");
+      const codecOut = document.getElementById("url-codec-output");
+      document.getElementById("url-encode-btn").addEventListener("click", () => {
+        codecOut.value = encodeURIComponent(codecIn.value);
+      });
+      document.getElementById("url-decode-btn").addEventListener("click", () => {
+        try {
+          codecOut.value = decodeURIComponent(codecIn.value);
+        } catch {
+          window.SiteApp.showToast("Invalid encoded text.", "danger");
+        }
+      });
+      document.getElementById("url-codec-copy").addEventListener("click", async () => {
+        if (!codecOut.value) return;
+        try {
+          await navigator.clipboard.writeText(codecOut.value);
+          window.SiteApp.showToast("Copied result.", "success");
+        } catch {
+          window.SiteApp.showToast("Could not copy result.", "danger", true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

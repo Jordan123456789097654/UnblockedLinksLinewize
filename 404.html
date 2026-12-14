@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Docs</title>
+  <link id="favicon" rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="top-nav-mount"></div>
+
+  <div class="page-shell content-narrow">
+    <main id="main-content">
+      <div class="empty-card" style="padding: 48px 24px;">
+        <span class="badge badge-warning">
+          <span class="badge-dot" aria-hidden="true"></span>
+          404
+        </span>
+        <h1 style="margin: 4px 0 0; font-size: 24px; font-weight: 600;">Page not found</h1>
+        <p>The page you requested does not exist or was moved.</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
+          <a class="btn btn-primary" href="index.html">Back to Directory</a>
+          <a class="btn btn-secondary" href="tools.html">Open Tools</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p id="site-footer"></p>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (async () => {
+      try {
+        await window.SiteApp.initShell("404");
+      } catch {
+        // Fallback if config.json cannot be resolved from a nested 404 path
+      }
+    })();
+  </script>
+</body>
+</html>

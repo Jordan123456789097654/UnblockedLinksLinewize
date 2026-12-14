@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Docs</title>
+  <link id="favicon" rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="top-nav-mount"></div>
+
+  <div class="page-shell content-narrow">
+    <main id="main-content">
+      <div class="page-intro">
+        <h1>Changelog</h1>
+        <p>Recent updates, newly added Linewize mirrors, and removed dead links. Managed directly in <code>config.json</code>.</p>
+      </div>
+
+      <div id="changelog-list" class="stack-lg"></div>
+    </main>
+
+    <footer class="site-footer">
+      <p id="site-footer"></p>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (async () => {
+      const mount = document.getElementById("changelog-list");
+      const escapeHtml = window.SiteApp.escapeHtml;
+
+      function getTone(type) {
+        const key = String(type || "").toLowerCase();
+        if (key === "added" || key === "verified") return "badge-success";
+        if (key === "updated" || key === "fixed") return "badge-info";
+        if (key === "removed") return "badge-danger";
+        return "";
+      }
+
+      try {
+        const config = await window.SiteApp.initShell("changelog");
+        const entries = config?.changelog || [];
+
+        if (entries.length === 0) {
+          mount.innerHTML = `<div class="empty-card"><p>No changelog entries yet. Add items to <code>changelog</code> in <code>config.json</code>.</p></div>`;
+          return;
+        }
+
+        mount.innerHTML = entries
+          .map((entry) => {
+            const itemsHtml = (entry.items || [])
+              .map((item) => `<li>${escapeHtml(item)}</li>`)
+              .join("");
+
+            return `
+              <article class="surface-card">
+                <div class="changelog-meta">
+                  <span class="badge ${getTone(entry.type)}">
+                    <span class="badge-dot" aria-hidden="true"></span>
+                    ${escapeHtml(entry.type || "Update")}
+                  </span>
+                  <span class="changelog-date">${escapeHtml(entry.date || "")}</span>
+                </div>
+                <h2>${escapeHtml(entry.title || "Update")}</h2>
+                ${itemsHtml ? `<ul class="info-list">${itemsHtml}</ul>` : ""}
+              </article>
+            `;
+          })
+          .join("");
+      } catch (err) {
+        mount.innerHTML = `<div class="banner banner-danger" role="alert">Unable to load changelog (${escapeHtml(err.message)}).</div>`;
+      }
+    })();
+  </script>
+</body>
+</html>

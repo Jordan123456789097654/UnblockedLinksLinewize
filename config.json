@@ -1,0 +1,254 @@
+{
+  "site": {
+    "title": "Linewize Unblocked Directory",
+    "subtitle": "Mirrors, proxies, and game hubs curated and tested for Linewize school networks.",
+    "tabTitle": "Google Docs",
+    "tabIcon": "favicon.png",
+    "cloakTitle": "Google Docs",
+    "cloakIcon": "favicon.png",
+    "panicKey": "Escape",
+    "panicUrl": "https://docs.google.com",
+    "discordWebhookUrl": "",
+    "githubRepoUrl": "https://github.com/Jordan123456789097654/UnblockedLinksLinewize",
+    "filterFocus": "Linewize",
+    "footer": "Edit config.json to update links, Linewize notes, and categories."
+  },
+  "announcement": {
+    "id": "2026-12-13-launch",
+    "enabled": true,
+    "tone": "info",
+    "text": "MathLab (Proxy / Web OS) is now pinned at the top, and 22 Opium Linewize mirrors are live. Use Check availability to test your Wi-Fi.",
+    "linkLabel": "Open Tools",
+    "linkUrl": "tools.html"
+  },
+  "changelog": [
+    {
+      "date": "2026-12-13",
+      "type": "Added",
+      "title": "Multi-page layout & MathLab pinned",
+      "items": [
+        "Added MathLab (Proxy / Web OS) as a pinned site under Proxies & Mirrors.",
+        "Added About, Linewize Guide, Submit & Report, and Changelog pages."
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "type": "Added",
+      "title": "Linewize availability checker & Opium mirrors",
+      "items": [
+        "Added 22 Opium Unblocked Links across AWS S3, Google Cloud Storage, GitHub Pages, and CDN hosts.",
+        "Added client-side availability testing, Wi-Fi pinning, and compact list view."
+      ]
+    }
+  ],
+  "linewizeGuide": {
+    "title": "Linewize Network Guide",
+    "summary": "Linewize filters traffic by domain, URL path, and category. Use the availability checker below to test which mirrors respond on your specific school Wi-Fi.",
+    "tips": [
+      {
+        "label": "Cloud Storage & CDN Mirrors",
+        "detail": "AWS S3 (s3.amazonaws.com), Google Cloud Storage (storage.googleapis.com), and CDN hosts (jsDelivr, Statically, esm.sh) often bypass domain-only blocks."
+      },
+      {
+        "label": "Path vs. Subdomain",
+        "detail": "If bucket.s3.amazonaws.com is blocked, try s3.amazonaws.com/bucket (and vice versa). Both variants are listed below."
+      },
+      {
+        "label": "Pin What Works",
+        "detail": "Run Check availability, then star the mirrors that respond on your network so they stay pinned at the top."
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "opium-unblocked-links",
+      "name": "Opium Unblocked Links",
+      "description": "Opium is an unblocked gaming and proxy website hub that provides alternative mirror links (such as AWS S3 buckets, Google Cloud Storage links, and GitHub/CDN hosts) to bypass network restrictions.",
+      "links": [
+        {
+          "name": "Opium — Science History",
+          "url": "https://sciencehistory.pound4poundmma.ca",
+          "description": "Custom domain mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "Linewize"]
+        },
+        {
+          "name": "Opium — Dotbest",
+          "url": "https://Dotbest.pantaleonsoft.com",
+          "description": "Custom domain mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "Linewize"]
+        },
+        {
+          "name": "Opium — Sportsnight",
+          "url": "https://Sportsnight.bunkermap.co.uk",
+          "description": "Custom domain mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "Linewize"]
+        },
+        {
+          "name": "Opium — AWS S3 (opiumbest path)",
+          "url": "https://s3.amazonaws.com/opiumbest/study",
+          "description": "AWS S3 bucket mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "AWS S3", "Linewize"]
+        },
+        {
+          "name": "Opium — AWS S3 (opiumbest subdomain)",
+          "url": "https://opiumbest.s3.amazonaws.com/study",
+          "description": "AWS S3 bucket mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "AWS S3", "Linewize"]
+        },
+        {
+          "name": "Opium — GCS (opiumbest path)",
+          "url": "https://storage.googleapis.com/opiumbest/study.html",
+          "description": "Google Cloud Storage mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "GCS", "Linewize"]
+        },
+        {
+          "name": "Opium — GCS (opiumbest subdomain)",
+          "url": "https://opiumbest.storage.googleapis.com/study.html",
+          "description": "Google Cloud Storage mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "GCS", "Linewize"]
+        },
+        {
+          "name": "Opium — GitHub Pages",
+          "url": "https://opiumbest.github.io/",
+          "description": "Official GitHub Pages host.",
+          "linewize": "Mixed",
+          "tags": ["Mirror", "GitHub"]
+        },
+        {
+          "name": "Opium — jsDelivr CDN (svg)",
+          "url": "https://cdn.jsdelivr.net/gh/OpiumBest/svg@main/icon.svg",
+          "description": "jsDelivr GitHub CDN mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "CDN", "Linewize"]
+        },
+        {
+          "name": "Opium — Statically CDN (svg)",
+          "url": "https://cdn.statically.io/gh/OpiumBest/svg@main/icon.svg",
+          "description": "Statically GitHub CDN mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "CDN", "Linewize"]
+        },
+        {
+          "name": "Opium — Bunny jsDelivr CDN (svg)",
+          "url": "https://jsdelivr.b-cdn.net/gh/OpiumBest/svg@main/icon.svg",
+          "description": "Bunny CDN jsDelivr mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "CDN", "Linewize"]
+        },
+        {
+          "name": "Opium — esm.sh CDN (svg)",
+          "url": "http://esm.sh/gh/OpiumBest/svg/icon.svg?raw",
+          "description": "esm.sh raw GitHub mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "CDN", "Linewize"]
+        },
+        {
+          "name": "Opium — AWS S3 (cleverlearning path)",
+          "url": "https://s3.amazonaws.com/cleverlearning/study",
+          "description": "AWS S3 bucket mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "AWS S3", "Linewize"]
+        },
+        {
+          "name": "Opium — AWS S3 (cleverlearning subdomain)",
+          "url": "https://cleverlearning.s3.amazonaws.com/study",
+          "description": "AWS S3 bucket mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "AWS S3", "Linewize"]
+        },
+        {
+          "name": "Opium — GCS (gclassroom path)",
+          "url": "https://storage.googleapis.com/gclassroom/study.html",
+          "description": "Google Cloud Storage mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "GCS", "Linewize"]
+        },
+        {
+          "name": "Opium — GCS (gclassroom subdomain)",
+          "url": "https://gclassroom.storage.googleapis.com/study.html",
+          "description": "Google Cloud Storage mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "GCS", "Linewize"]
+        },
+        {
+          "name": "Opium — AWS S3 (opiumbull path)",
+          "url": "https://s3.amazonaws.com/opiumbull/study",
+          "description": "AWS S3 bucket mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "AWS S3", "Linewize"]
+        },
+        {
+          "name": "Opium — AWS S3 (opiumbull subdomain)",
+          "url": "https://opiumbull.s3.amazonaws.com/study",
+          "description": "AWS S3 bucket mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "AWS S3", "Linewize"]
+        },
+        {
+          "name": "Opium — jsDelivr CDN (bull33)",
+          "url": "https://cdn.jsdelivr.net/gh/opiumbest/bull33@main/icon.svg",
+          "description": "jsDelivr GitHub CDN mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "CDN", "Linewize"]
+        },
+        {
+          "name": "Opium — esm.sh CDN (bull33)",
+          "url": "http://esm.sh/gh/OpiumBest/bull33/icon.svg?raw",
+          "description": "esm.sh raw GitHub mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "CDN", "Linewize"]
+        },
+        {
+          "name": "Opium — Statically CDN (bull33)",
+          "url": "https://cdn.statically.io/gh/OpiumBest/bull33@main/icon.svg",
+          "description": "Statically GitHub CDN mirror.",
+          "linewize": "Unblocked",
+          "tags": ["Mirror", "CDN", "Linewize"]
+        },
+        {
+          "name": "Opium — TinyURL Shortlink",
+          "url": "https://tinyurl.com/opiumdotbest",
+          "description": "Shortened redirect link.",
+          "linewize": "Mixed",
+          "tags": ["Mirror", "Shortlink"]
+        }
+      ]
+    },
+    {
+      "id": "main-hubs",
+      "name": "Main Game Hubs",
+      "description": "Large multi-game portals with HTML5, arcade, and retro titles.",
+      "links": [
+        {
+          "name": "Example Arcade Hub",
+          "url": "https://example.com/arcade",
+          "description": "Hundreds of browser games with fast load times.",
+          "linewize": "Untested",
+          "tags": ["Fast", "Working"]
+        }
+      ]
+    },
+    {
+      "id": "proxies-mirrors",
+      "name": "Proxies & Mirrors",
+      "description": "Alternative links and lightweight web proxies.",
+      "links": [
+        {
+          "name": "MathLab (Proxy / Web OS)",
+          "url": "https://mathlab-production-51f04a6f.up.railway.app/",
+          "description": "Custom web proxy and browser OS (no games built in yet).",
+          "linewize": "Unblocked",
+          "pinned": true,
+          "tags": ["Proxy", "Web OS", "New"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Docs</title>
+  <link id="favicon" rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="top-nav-mount"></div>
+
+  <div class="page-shell content-narrow">
+    <main id="main-content">
+      <div class="legal-tabs" aria-label="Legal documents">
+        <a class="tag-chip" href="terms.html">Terms of Use</a>
+        <a class="tag-chip active" href="privacy.html" aria-current="page">Privacy Policy</a>
+        <a class="tag-chip" href="dmca.html">DMCA &amp; Removal</a>
+      </div>
+
+      <div class="page-intro">
+        <h1>Privacy Policy</h1>
+        <p>Last updated: December 13, 2026. Comprehensive disclosure of how this static website handles browser storage, network diagnostics, third-party hosts, and report submissions.</p>
+      </div>
+
+      <div class="stack-lg">
+        <section class="surface-card">
+          <h2>Table of Contents</h2>
+          <ol class="toc-list">
+            <li><a class="inline-link" href="#p-1">1. Scope &amp; Overview</a></li>
+            <li><a class="inline-link" href="#p-2">2. Zero-Collection Static Architecture</a></li>
+            <li><a class="inline-link" href="#p-3">3. Information We Do Not Collect</a></li>
+            <li><a class="inline-link" href="#p-4">4. Browser-Only Local Storage</a></li>
+            <li><a class="inline-link" href="#p-5">5. Client-Side Availability Checker</a></li>
+            <li><a class="inline-link" href="#p-6">6. Network &amp; Browser Diagnostics</a></li>
+            <li><a class="inline-link" href="#p-7">7. Discord Webhook Submissions</a></li>
+            <li><a class="inline-link" href="#p-8">8. Hosting, CDN &amp; Font Providers</a></li>
+            <li><a class="inline-link" href="#p-9">9. Third-Party Links &amp; MathLab</a></li>
+            <li><a class="inline-link" href="#p-10">10. Cookies &amp; Do Not Track</a></li>
+            <li><a class="inline-link" href="#p-11">11. Children's &amp; Student Privacy</a></li>
+            <li><a class="inline-link" href="#p-12">12. Regional Privacy Rights (GDPR / CCPA)</a></li>
+            <li><a class="inline-link" href="#p-13">13. Data Retention &amp; Security</a></li>
+            <li><a class="inline-link" href="#p-14">14. Changes &amp; Contact</a></li>
+          </ol>
+        </section>
+
+        <section id="p-1" class="surface-card legal-section">
+          <h2>1. Scope &amp; Overview</h2>
+          <p>
+            This Privacy Policy describes how the Maintainer handles information in connection with your access to and use of this static web directory (the "Site"), including all pages (<code>index.html</code>, <code>about.html</code>, <code>linewize.html</code>, <code>tools.html</code>, <code>submit.html</code>, <code>changelog.html</code>, <code>terms.html</code>, <code>privacy.html</code>, <code>dmca.html</code>, and <code>404.html</code>).
+          </p>
+          <p>
+            By using the Site, you acknowledge the practices described in this Privacy Policy and our <a class="inline-link" href="terms.html">Terms of Use</a>.
+          </p>
+        </section>
+
+        <section id="p-2" class="surface-card legal-section">
+          <h2>2. Zero-Collection Static Architecture</h2>
+          <p>
+            The Site is built exclusively with static HTML, CSS, JavaScript, and a single JSON configuration file (<code>config.json</code>) served via GitHub Pages. We do not operate any backend application server, SQL/NoSQL database, session store, or server-side logging pipeline. Because there is no backend controlled by the Maintainer, we do not receive, store, or sell personal data.
+          </p>
+        </section>
+
+        <section id="p-3" class="surface-card legal-section">
+          <h2>3. Information We Do Not Collect</h2>
+          <p>The Maintainer does not collect, request, or store any of the following:</p>
+          <ul class="info-list">
+            <li>Names, usernames, passwords, or account profiles.</li>
+            <li>Email addresses, phone numbers, or physical addresses.</li>
+            <li>Browsing history across external sites or keystroke logs.</li>
+            <li>Device fingerprints, advertising IDs, or cross-site tracking tokens.</li>
+            <li>Analytics metrics (we do not use Google Analytics, Plausible, Mixpanel, or similar trackers).</li>
+          </ul>
+        </section>
+
+        <section id="p-4" class="surface-card legal-section">
+          <h2>4. Browser-Only Local Storage</h2>
+          <p>To provide convenience features without a database, the Site reads and writes small preference keys solely inside your browser's local storage (<code>localStorage</code>):</p>
+          <ul class="info-list">
+            <li><code>directory_pinned_urls</code> — Stores the array of URLs you clicked <strong>Pin</strong> on so they remain in your Pinned section across refreshes.</li>
+            <li><code>directory_view_mode</code> — Stores whether you prefer <code>grid</code> or <code>list</code> layout.</li>
+            <li><code>dismissed_announcement_&lt;id&gt;</code> — Stores <code>"1"</code> when you dismiss a specific announcement banner so it does not reappear on every page load.</li>
+          </ul>
+          <p>
+            All <code>localStorage</code> data resides exclusively on your device, is never transmitted to the Maintainer, and can be deleted at any time by clearing your browser's site data.
+          </p>
+        </section>
+
+        <section id="p-5" class="surface-card legal-section">
+          <h2>5. Client-Side Availability Checker</h2>
+          <p>
+            When you click <strong>Check availability</strong> or <strong>Test</strong>, your browser initiates direct HTTP <code>GET</code> requests (with <code>mode: "no-cors"</code> and <code>cache: "no-store"</code>) to the target URLs listed in <code>config.json</code>. Those requests travel directly from your device over your current network to the destination servers. The Maintainer does not proxy, intercept, or log those checks.
+          </p>
+        </section>
+
+        <section id="p-6" class="surface-card legal-section">
+          <h2>6. Network &amp; Browser Diagnostics</h2>
+          <p>
+            The Network &amp; Browser Diagnostics card on <a class="inline-link" href="tools.html">Tools</a> reads standard browser APIs locally (<code>navigator.onLine</code>, <code>navigator.userAgent</code>, <code>navigator.connection</code>, <code>window.innerWidth</code>, and a temporary <code>localStorage</code> write/delete test). These values are displayed only in your browser window and are never transmitted anywhere.
+          </p>
+        </section>
+
+        <section id="p-7" class="surface-card legal-section">
+          <h2>7. Discord Webhook Submissions</h2>
+          <p>
+            If you voluntarily submit a broken-link report, new site suggestion, or one-click <strong>Works</strong> / <strong>Blocked</strong> ping, your browser sends an HTTP <code>POST</code> request containing the submitted fields (Report Type, Site Name, Site URL, and any optional Details you type) directly to the configured Discord webhook URL.
+          </p>
+          <p>
+            Do not enter personal, confidential, or identifying information into any form field. Once delivered to Discord, messages are stored and processed by Discord Inc. in accordance with Discord's Privacy Policy and Terms of Service.
+          </p>
+        </section>
+
+        <section id="p-8" class="surface-card legal-section">
+          <h2>8. Hosting, CDN &amp; Font Providers</h2>
+          <p>While the Maintainer collects no server logs, third-party infrastructure required to deliver the Site to your browser may process standard network metadata (such as your IP address, timestamp, and requested path):</p>
+          <ul class="info-list">
+            <li><strong>GitHub Pages (GitHub, Inc.):</strong> Serves the static HTML, CSS, JavaScript, and JSON files.</li>
+            <li><strong>Google Fonts (Google LLC):</strong> Serves the <code>Inter</code> font stylesheet and font files referenced in our HTML headers.</li>
+          </ul>
+        </section>
+
+        <section id="p-9" class="surface-card legal-section">
+          <h2>9. Third-Party Links &amp; MathLab</h2>
+          <p>
+            Clicking any external link in the directory navigates you to a third-party website (or to MathLab) governed by that destination's own privacy policy and practices. We encourage you to review the privacy policies of any external site you visit.
+          </p>
+        </section>
+
+        <section id="p-10" class="surface-card legal-section">
+          <h2>10. Cookies &amp; Do Not Track</h2>
+          <p>
+            The Site sets zero first-party cookies and loads zero third-party advertising or analytics scripts. Because we do not track users across websites or over time, our behavior does not change in response to browser "Do Not Track" (DNT) signals—tracking is simply disabled for everyone by design.
+          </p>
+        </section>
+
+        <section id="p-11" class="surface-card legal-section">
+          <h2>11. Children's &amp; Student Privacy</h2>
+          <p>
+            We are committed to protecting the privacy of young people and students (including under COPPA and FERPA principles). Because we do not collect personal information, require registration, or store user data on any server, we never knowingly collect personal data from children under 13 (or under 16 in applicable jurisdictions).
+          </p>
+        </section>
+
+        <section id="p-12" class="surface-card legal-section">
+          <h2>12. Regional Privacy Rights (GDPR / CCPA / CPRA)</h2>
+          <p>
+            Under laws such as the EU/UK General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA/CPRA), individuals have rights to access, correct, or delete personal data held by a controller. Because the Maintainer does not collect or store personal data, there is no personal profile to export or sell. If you posted a link suggestion or report that reached Discord and wish to request deletion of that Discord message, please open an issue on our <a id="privacy-repo-link" class="inline-link" href="https://github.com/Jordan123456789097654/UnblockedLinksLinewize" target="_blank" rel="noopener noreferrer">GitHub repository</a> with the approximate timestamp and site name.
+          </p>
+        </section>
+
+        <section id="p-13" class="surface-card legal-section">
+          <h2>13. Data Retention &amp; Security</h2>
+          <p>
+            Local browser preferences remain on your device until you clear your browser storage. Discord webhook messages remain in the Maintainer's private Discord channel until manually deleted or the channel/webhook is rotated. All static files are served over HTTPS when accessed on GitHub Pages.
+          </p>
+        </section>
+
+        <section id="p-14" class="surface-card legal-section">
+          <h2>14. Changes &amp; Contact</h2>
+          <p>
+            We may update this Privacy Policy from time to time by updating this page and the "Last updated" date. Questions or deletion requests may be submitted via GitHub Issues on our <a id="privacy-repo-link-2" class="inline-link" href="https://github.com/Jordan123456789097654/UnblockedLinksLinewize" target="_blank" rel="noopener noreferrer">GitHub repository</a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p id="site-footer"></p>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (async () => {
+      try {
+        const config = await window.SiteApp.initShell("privacy");
+        const repoUrl = config?.site?.githubRepoUrl?.trim();
+        if (repoUrl) {
+          document.getElementById("privacy-repo-link").href = repoUrl;
+          document.getElementById("privacy-repo-link-2").href = repoUrl;
+        }
+      } catch (err) {
+        window.SiteApp.showToast(`Could not load config.json (${err.message}).`, "danger", true);
+      }
+    })();
+  </script>
+</body>
+</html>
