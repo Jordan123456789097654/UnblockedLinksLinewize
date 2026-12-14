@@ -97,13 +97,6 @@ window.SiteApp = (() => {
     const mount = document.getElementById("top-nav-mount");
     if (!mount || !announcement || !announcement.enabled || !announcement.text) return;
 
-    const dismissKey = `dismissed_announcement_${announcement.id || "default"}`;
-    try {
-      if (localStorage.getItem(dismissKey) === "1") return;
-    } catch {
-      // Ignore storage errors
-    }
-
     const tone = ["info", "success", "warning", "danger"].includes(announcement.tone)
       ? announcement.tone
       : "info";
@@ -133,11 +126,6 @@ window.SiteApp = (() => {
     `;
 
     banner.querySelector(".announcement-close").addEventListener("click", () => {
-      try {
-        localStorage.setItem(dismissKey, "1");
-      } catch {
-        // Ignore storage errors
-      }
       banner.remove();
     });
 

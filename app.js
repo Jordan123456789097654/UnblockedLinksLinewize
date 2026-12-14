@@ -5,16 +5,12 @@ const {
   escapeHtml
 } = window.SiteApp;
 
-const PINNED_STORAGE_KEY = "directory_pinned_urls";
-const VIEW_STORAGE_KEY = "directory_view_mode";
-
 const state = {
   config: null,
   activeCategory: "all",
   activeTag: "all",
   searchQuery: "",
-  viewMode: localStorage.getItem(VIEW_STORAGE_KEY) || "grid",
-  pinnedUrls: loadPinnedUrls(),
+  viewMode: "grid",
   linkChecks: new Map(),
   isCheckingAll: false
 };
@@ -43,23 +39,6 @@ const elements = {
   statusRegion: document.getElementById("status-region"),
   categoriesContainer: document.getElementById("categories-container")
 };
-
-function loadPinnedUrls() {
-  try {
-    const raw = localStorage.getItem(PINNED_STORAGE_KEY);
-    return new Set(raw ? JSON.parse(raw) : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function savePinnedUrls() {
-  try {
-    localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify(Array.from(state.pinnedUrls)));
-  } catch {
-    // Ignore storage quota errors
-  }
-}
 
 async function init() {
   const skeletonTimer = setTimeout(showSkeletons, 150);
@@ -155,11 +134,6 @@ function bindEvents() {
 
 function setViewMode(mode) {
   state.viewMode = mode;
-  try {
-    localStorage.setItem(VIEW_STORAGE_KEY, mode);
-  } catch {
-    // Ignore storage errors
-  }
   syncViewButtons();
   renderCategories();
 }
@@ -194,20 +168,16 @@ function getAllLinks() {
   return all;
 }
 
-function isLinkPinned(link) {
-  return Boolean(link.pinned) || state.pinnedUrls.has(link.url);
-}
-
-function getPinnedLinks() {
+function getFeaturedLinks() {
   const seen = new Set();
-  const pinned = [];
+  const featured = [];
   for (const link of getAllLinks()) {
-    if (isLinkPinned(link) && !seen.has(link.url)) {
+    if (link.featured && !seen.has(link.url)) {
       seen.add(link.url);
-      pinned.push(link);
+      featured.push(link);
     }
   }
-  return pinned;
+  return featured;
 }
 
 function getFilteredCategories() {
@@ -215,21 +185,21 @@ function getFilteredCategories() {
   const query = state.searchQuery;
   const result = [];
 
-  if (state.activeCategory === "all" || state.activeCategory === "pinned") {
-    const pinnedLinks = getPinnedLinks().filter(
+  if (state.activeCategory === "all" || state.activeCategory === "featured") {
+    const featuredLinks = getFeaturedLinks().filter(
       (link) =>
         matchesTag(link, state.activeTag) &&
         matchesSearch(link, { name: link.categoryName }, query)
     );
-    if (pinnedLinks.length > 0) {
+    if (featuredLinks.length > 0) {
       result.push({
-        id: "pinned",
-        name: "Pinned",
-        description: "Featured sites and links you starred for your Wi-Fi.",
-        links: pinnedLinks
+        id: "featured",
+        name: "Featured",
+        description: "Highlighted sites and proxies.",
+        links: featuredLinks
       });
     }
-    if (state.activeCategory === "pinned") {
+    if (state.activeCategory === "featured") {
       return result;
     }
   }
@@ -357,17 +327,6 @@ function openRandomVisibleLink() {
   showToast(`Opened ${pick.name}.`, "success");
 }
 
-function togglePin(url) {
-  if (state.pinnedUrls.has(url)) {
-    state.pinnedUrls.delete(url);
-  } else {
-    state.pinnedUrls.add(url);
-  }
-  savePinnedUrls();
-  renderTabs();
-  renderCategories();
-}
-
 function render() {
   renderTabs();
   renderTagFilters();
@@ -381,9 +340,9 @@ function renderTabs() {
   elements.categoryTabs.innerHTML = "";
   elements.categoryTabs.appendChild(createTabButton("all", "All", totalLinks));
 
-  const pinnedCount = getPinnedLinks().length;
-  if (pinnedCount > 0) {
-    elements.categoryTabs.appendChild(createTabButton("pinned", "Pinned", pinnedCount));
+  const featuredCount = getFeaturedLinks().length;
+  if (featuredCount > 0) {
+    elements.categoryTabs.appendChild(createTabButton("featured", "Featured", featuredCount));
   }
 
   for (const cat of categories) {
@@ -535,8 +494,6 @@ function createStatusBadgesHtml(link) {
 function createLinkCard(link) {
   const card = document.createElement("article");
   card.className = "link-card";
-  const isOwnerPinned = Boolean(link.pinned);
-  const isPinned = isLinkPinned(link);
 
   const badgesHtml = (link.tags || [])
     .map((tag) => {
@@ -565,9 +522,6 @@ function createLinkCard(link) {
     <div class="card-footer">
       <div class="tags-row">${badgesHtml}</div>
       <div class="card-actions">
-        <button class="card-action-btn pin-card-btn${isPinned ? " pinned" : ""}" type="button" aria-pressed="${isPinned}"${isOwnerPinned ? " disabled" : ""} title="${isOwnerPinned ? "Pinned by site owner" : isPinned ? "Unpin site" : "Pin site for your Wi-Fi"}">
-          ${isPinned ? "Pinned" : "Pin"}
-        </button>
         <button class="card-action-btn test-card-btn" type="button" title="Test if reachable on your network">
           Test
         </button>
@@ -607,8 +561,6 @@ function createLinksTable(links) {
   const tbody = table.querySelector("tbody");
 
   for (const link of links) {
-    const isOwnerPinned = Boolean(link.pinned);
-    const isPinned = isLinkPinned(link);
     const tr = document.createElement("tr");
     const lwBadge = link.linewize
       ? `<span class="badge ${getLinewizeTone(link.linewize)}"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(link.linewize)}</span>`
@@ -637,7 +589,6 @@ function createLinksTable(links) {
       <td>${liveBadge}</td>
       <td>
         <div class="card-actions">
-          <button class="card-action-btn pin-card-btn${isPinned ? " pinned" : ""}" type="button"${isOwnerPinned ? " disabled" : ""} title="${isOwnerPinned ? "Pinned by site owner" : isPinned ? "Unpin site" : "Pin site for your Wi-Fi"}">${isPinned ? "Pinned" : "Pin"}</button>
           <button class="card-action-btn test-card-btn" type="button">Test</button>
           <button class="card-action-btn copy-card-btn" type="button">Copy</button>
           <button class="card-action-btn cloak-card-btn" type="button">Cloak</button>
@@ -654,10 +605,6 @@ function createLinksTable(links) {
 }
 
 function bindCardActions(container, link) {
-  container.querySelector(".pin-card-btn").addEventListener("click", () => {
-    togglePin(link.url);
-  });
-
   container.querySelector(".test-card-btn").addEventListener("click", async () => {
     elements.testerNote.hidden = false;
     await checkSingleUrl(link.url);

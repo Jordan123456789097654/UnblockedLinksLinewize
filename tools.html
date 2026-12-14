@@ -148,20 +148,11 @@
       function renderDiagnostics() {
         const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
         const isChromeOS = /\bCrOS\b/i.test(navigator.userAgent);
-        let storageOk = "No";
-        try {
-          localStorage.setItem("_diag_test", "1");
-          localStorage.removeItem("_diag_test");
-          storageOk = "Available";
-        } catch {
-          storageOk = "Blocked";
-        }
 
         const rows = [
           ["Internet status", navigator.onLine ? "Online" : "Offline"],
           ["Platform", isChromeOS ? "ChromeOS (Chromebook)" : navigator.platform || "Unknown"],
           ["Connection", conn ? `${conn.effectiveType || "unknown"} (${conn.rtt ?? "?"}ms RTT)` : "Unavailable in this browser"],
-          ["localStorage", storageOk],
           ["Popups (about:blank)", popupStatus],
           ["Screen width", `${window.innerWidth}px`]
         ];

@@ -243,7 +243,7 @@
           "url": "https://mathlab-production-51f04a6f.up.railway.app/",
           "description": "Custom web proxy and browser OS (no games built in yet).",
           "linewize": "Unblocked",
-          "pinned": true,
+          "featured": true,
           "tags": ["Proxy", "Web OS", "New"]
         }
       ]

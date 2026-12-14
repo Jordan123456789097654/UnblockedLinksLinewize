@@ -78,15 +78,9 @@
         </section>
 
         <section id="p-4" class="surface-card legal-section">
-          <h2>4. Browser-Only Local Storage</h2>
-          <p>To provide convenience features without a database, the Site reads and writes small preference keys solely inside your browser's local storage (<code>localStorage</code>):</p>
-          <ul class="info-list">
-            <li><code>directory_pinned_urls</code> — Stores the array of URLs you clicked <strong>Pin</strong> on so they remain in your Pinned section across refreshes.</li>
-            <li><code>directory_view_mode</code> — Stores whether you prefer <code>grid</code> or <code>list</code> layout.</li>
-            <li><code>dismissed_announcement_&lt;id&gt;</code> — Stores <code>"1"</code> when you dismiss a specific announcement banner so it does not reappear on every page load.</li>
-          </ul>
+          <h2>4. No Local Storage or Persistent Browser Data</h2>
           <p>
-            All <code>localStorage</code> data resides exclusively on your device, is never transmitted to the Maintainer, and can be deleted at any time by clearing your browser's site data.
+            The Site does not use cookies, <code>localStorage</code>, <code>sessionStorage</code>, or IndexedDB to persist user preferences, pinned links, or browsing state across sessions. Every page load runs cleanly in memory and resets when you close or refresh the tab.
           </p>
         </section>
 
@@ -100,7 +94,7 @@
         <section id="p-6" class="surface-card legal-section">
           <h2>6. Network &amp; Browser Diagnostics</h2>
           <p>
-            The Network &amp; Browser Diagnostics card on <a class="inline-link" href="tools.html">Tools</a> reads standard browser APIs locally (<code>navigator.onLine</code>, <code>navigator.userAgent</code>, <code>navigator.connection</code>, <code>window.innerWidth</code>, and a temporary <code>localStorage</code> write/delete test). These values are displayed only in your browser window and are never transmitted anywhere.
+            The Network &amp; Browser Diagnostics card on <a class="inline-link" href="tools.html">Tools</a> reads standard browser APIs locally (<code>navigator.onLine</code>, <code>navigator.userAgent</code>, <code>navigator.connection</code>, and <code>window.innerWidth</code>). These values are displayed only in your browser window and are never transmitted anywhere.
           </p>
         </section>
 
@@ -151,7 +145,7 @@
         <section id="p-13" class="surface-card legal-section">
           <h2>13. Data Retention &amp; Security</h2>
           <p>
-            Local browser preferences remain on your device until you clear your browser storage. No user data is retained on any server operated by the Maintainer. All static files are served over HTTPS.
+            No user data is retained in browser storage or on any server operated by the Maintainer. All static files are served over HTTPS.
           </p>
         </section>
 
