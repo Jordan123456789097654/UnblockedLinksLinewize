@@ -34,23 +34,19 @@
 
         <section class="surface-card">
           <h2>Privacy &amp; how it runs</h2>
-          <p>This website is 100% static and hosted on GitHub Pages with no backend or database.</p>
+          <p>This website is 100% static with no backend or database.</p>
           <ul class="info-list">
             <li><strong>No tracking or analytics:</strong> No cookies, user accounts, or third-party trackers are used.</li>
             <li><strong>Browser-only storage:</strong> Your pinned Wi-Fi links and Grid/List view preference are saved locally in your browser's <code>localStorage</code>.</li>
             <li><strong>Client-side link checks:</strong> Availability checks run directly from your browser to test your current network, without logging results to any server.</li>
-            <li><strong>Single config file:</strong> Every category, link, and changelog entry lives in <code>config.json</code>.</li>
           </ul>
         </section>
 
         <section class="surface-card">
-          <h2>Source &amp; GitHub repository</h2>
-          <p id="about-repo-text">
-            Everything is driven by a single <code>config.json</code> file so links and categories can be updated in seconds.
+          <h2>Reporting &amp; suggestions</h2>
+          <p>
+            Found a mirror that is blocked on your network or know a working site to add? Use the <a class="inline-link" href="submit.html">Submit &amp; Report</a> page or the 1-click <strong>Works</strong> / <strong>Blocked</strong> buttons on any card.
           </p>
-          <div id="about-repo-actions" style="margin-top: 12px;" hidden>
-            <a id="about-repo-link" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-          </div>
         </section>
       </div>
     </main>
@@ -64,12 +60,7 @@
   <script>
     (async () => {
       try {
-        const config = await window.SiteApp.initShell("about");
-        const repoUrl = config?.site?.githubRepoUrl?.trim();
-        if (repoUrl) {
-          document.getElementById("about-repo-link").href = repoUrl;
-          document.getElementById("about-repo-actions").hidden = false;
-        }
+        await window.SiteApp.initShell("about");
       } catch (err) {
         window.SiteApp.showToast(`Could not load config.json (${err.message}).`, "danger", true);
       }

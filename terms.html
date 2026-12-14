@@ -234,7 +234,7 @@
           </p>
           <h3>18.4 Contact</h3>
           <p>
-            Questions about these Terms or requests regarding listed links may be submitted by opening an issue on the project's <a id="terms-repo-link" class="inline-link" href="https://github.com/Jordan123456789097654/UnblockedLinksLinewize" target="_blank" rel="noopener noreferrer">GitHub repository</a>.
+            Questions about these Terms or requests regarding listed links may be submitted via the <a class="inline-link" href="submit.html">Submit &amp; Report</a> page.
           </p>
         </section>
       </div>
@@ -249,11 +249,7 @@
   <script>
     (async () => {
       try {
-        const config = await window.SiteApp.initShell("terms");
-        const repoUrl = config?.site?.githubRepoUrl?.trim();
-        if (repoUrl) {
-          document.getElementById("terms-repo-link").href = repoUrl;
-        }
+        await window.SiteApp.initShell("terms");
       } catch (err) {
         window.SiteApp.showToast(`Could not load config.json (${err.message}).`, "danger", true);
       }

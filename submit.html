@@ -59,23 +59,6 @@
             </div>
           </form>
         </section>
-
-        <section class="surface-card">
-          <h2>Contribute directly on GitHub</h2>
-          <p>
-            Want to add multiple links or a whole category? Edit <code>config.json</code> and open a pull request on GitHub.
-          </p>
-          <pre class="inset-code">{
-  "name": "Example Mirror",
-  "url": "https://example.com",
-  "description": "Short description.",
-  "linewize": "Unblocked",
-  "tags": ["Mirror", "Linewize"]
-}</pre>
-          <div id="submit-repo-actions" style="margin-top: 12px;" hidden>
-            <a id="submit-repo-link" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Open GitHub repository</a>
-          </div>
-        </section>
       </div>
     </main>
 
@@ -88,12 +71,7 @@
   <script>
     (async () => {
       try {
-        const config = await window.SiteApp.initShell("submit");
-        const repoUrl = config?.site?.githubRepoUrl?.trim();
-        if (repoUrl) {
-          document.getElementById("submit-repo-link").href = repoUrl;
-          document.getElementById("submit-repo-actions").hidden = false;
-        }
+        await window.SiteApp.initShell("submit");
       } catch (err) {
         window.SiteApp.showToast(`Could not load config.json (${err.message}).`, "danger", true);
       }

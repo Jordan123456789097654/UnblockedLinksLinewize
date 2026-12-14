@@ -147,7 +147,7 @@
         <section id="p-12" class="surface-card legal-section">
           <h2>12. Regional Privacy Rights (GDPR / CCPA / CPRA)</h2>
           <p>
-            Under laws such as the EU/UK General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA/CPRA), individuals have rights to access, correct, or delete personal data held by a controller. Because the Maintainer does not collect or store personal data, there is no personal profile to export or sell. If you posted a link suggestion or report that reached Discord and wish to request deletion of that Discord message, please open an issue on our <a id="privacy-repo-link" class="inline-link" href="https://github.com/Jordan123456789097654/UnblockedLinksLinewize" target="_blank" rel="noopener noreferrer">GitHub repository</a> with the approximate timestamp and site name.
+            Under laws such as the EU/UK General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA/CPRA), individuals have rights to access, correct, or delete personal data held by a controller. Because the Maintainer does not collect or store personal data, there is no personal profile to export or sell. If you posted a link suggestion or report that reached Discord and wish to request deletion of that Discord message, please send a request via our <a class="inline-link" href="submit.html">Submit &amp; Report</a> page with the approximate timestamp and site name.
           </p>
         </section>
 
@@ -161,7 +161,7 @@
         <section id="p-14" class="surface-card legal-section">
           <h2>14. Changes &amp; Contact</h2>
           <p>
-            We may update this Privacy Policy from time to time by updating this page and the "Last updated" date. Questions or deletion requests may be submitted via GitHub Issues on our <a id="privacy-repo-link-2" class="inline-link" href="https://github.com/Jordan123456789097654/UnblockedLinksLinewize" target="_blank" rel="noopener noreferrer">GitHub repository</a>.
+            We may update this Privacy Policy from time to time by updating this page and the "Last updated" date. Questions or deletion requests may be submitted via our <a class="inline-link" href="submit.html">Submit &amp; Report</a> page.
           </p>
         </section>
       </div>
@@ -176,12 +176,7 @@
   <script>
     (async () => {
       try {
-        const config = await window.SiteApp.initShell("privacy");
-        const repoUrl = config?.site?.githubRepoUrl?.trim();
-        if (repoUrl) {
-          document.getElementById("privacy-repo-link").href = repoUrl;
-          document.getElementById("privacy-repo-link-2").href = repoUrl;
-        }
+        await window.SiteApp.initShell("privacy");
       } catch (err) {
         window.SiteApp.showToast(`Could not load config.json (${err.message}).`, "danger", true);
       }

@@ -149,17 +149,13 @@ window.SiteApp = (() => {
     const footerEl = document.getElementById("site-footer");
     if (!footerEl) return;
 
-    const repoUrl = site.githubRepoUrl?.trim();
-    const repoLink = repoUrl
-      ? ` · <a class="inline-link" href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>`
-      : "";
     const legalLinks = [
       `<a class="inline-link" href="terms.html">Terms of Use</a>`,
       `<a class="inline-link" href="privacy.html">Privacy Policy</a>`,
       `<a class="inline-link" href="dmca.html">DMCA &amp; Removal</a>`
     ].join(" · ");
 
-    footerEl.innerHTML = `${escapeHtml(site.footer || "")} · ${legalLinks}${repoLink}`;
+    footerEl.innerHTML = `${escapeHtml(site.footer || "")} · ${legalLinks}`;
   }
 
   function bindGlobalPanic() {

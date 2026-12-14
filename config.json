@@ -9,9 +9,8 @@
     "panicKey": "Escape",
     "panicUrl": "https://docs.google.com",
     "discordWebhookUrl": "",
-    "githubRepoUrl": "https://github.com/Jordan123456789097654/UnblockedLinksLinewize",
     "filterFocus": "Linewize",
-    "footer": "Edit config.json to update links, Linewize notes, and categories."
+    "footer": "Linewize Unblocked Directory · For informational use only."
   },
   "announcement": {
     "id": "2026-12-13-launch",
